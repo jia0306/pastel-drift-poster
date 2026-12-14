@@ -1,34 +1,55 @@
-# Week 5 — Interactive Generative Poster
+# 🎨 Pastel Drift
 
-Arts and Advanced Big Data / From Colab to the Web
+> 슬라이더를 움직이면 파스텔 도형들이 겹치고 흩어지며 매번 새로운 포스터가 만들어지는 웹앱
 
-## About
+**Arts and Advanced Big Data · Week 5 · From Colab to the Web**
 
-수업 안내 PDF의 Streamlit 예제 코드를 바탕으로 만든 실습용 앱 **Pastel Drift**입니다. Colab에서 만든 인터랙티브 포스터를 웹으로 옮겨, 코드를 실행하지 않아도 브라우저에서 바로 포스터를 조절할 수 있습니다.
+---
 
-seed 하나가 최대 20개 도형의 위치, 크기, 투명도, 윤곽 노이즈를 미리 정합니다. 슬라이더는 보이는 도형 개수와 윤곽이 출렁이는 정도만 바꾸기 때문에, 값을 조절해도 도형이 다른 자리로 튀지 않습니다. 윤곽은 낮은 주파수의 사인파 몇 개를 더해 만들어 톱니 없이 부드럽게 휘어집니다.
+## What is this?
 
-## Controls
+4주차에 Colab에서 만든 인터랙티브 포스터 *Pastel Drift*를 Streamlit 웹앱으로 옮긴 프로젝트입니다.
+Colab에서는 코드를 직접 실행해야 포스터를 볼 수 있었지만, 이제는 링크만 열면 누구나 브라우저에서 바로 포스터를 만들고 저장할 수 있습니다.
 
-- Poster title: 포스터 상단에 표시되는 제목
-- Palette: Lilac / Mint / Dawn / Fog
-- Layers: 도형 개수 (3–20)
-- Wobble: 도형 윤곽이 출렁이는 정도 (0.00–0.60)
-- Seed: 난수 번호 (0–9999). 같은 설정과 번호는 같은 결과를 만듭니다.
-- Random seed: 새로운 seed를 무작위로 고릅니다.
-- Download PNG: 현재 포스터를 이미지로 저장합니다.
+## Features
 
-## Run locally (optional)
+| 기능 | 설명 |
+|---|---|
+| 🎨 Palette | Lilac, Mint, Dawn, Fog 네 가지 파스텔 색 조합 |
+| 🧩 Layers | 겹쳐 그릴 도형 수 (3–20) |
+| 🌊 Wobble | 도형 가장자리가 물결치는 정도 (0.00–0.60) |
+| 🔢 Seed | 같은 숫자를 넣으면 언제나 같은 포스터가 나옴 (0–9999) |
+| 🎲 Random seed | 버튼 한 번으로 새로운 구성 |
+| ✏️ Poster title | 포스터 위쪽 제목을 직접 입력 |
+| ⬇️ Download PNG | 지금 보이는 포스터를 이미지로 저장 |
 
-```bash
-python -m pip install -r requirements.txt
-python -m streamlit run app.py
+## How it works
+
+- **도형은 seed마다 한 번만 정해집니다.** 위치, 크기, 투명도, 가장자리 모양을 미리 정해 두고, 슬라이더로는 몇 개를 보여줄지와 얼마나 출렁일지만 바꿉니다. 그래서 Wobble을 바꿔도 도형이 엉뚱한 곳으로 이동하지 않습니다.
+- **가장자리는 사인파로 만듭니다.** 점마다 무작위 값을 주면 톱니처럼 뾰족해지기 때문에, 주파수 2–5의 사인파를 겹쳐 부드러운 곡선을 만들었습니다.
+- **제목 공간을 따로 둡니다.** 도형은 화면 아래쪽 86%에만 그려져 글자와 겹치지 않습니다.
+
+## Files
+
+```
+app.py            Streamlit 앱 (포스터 생성 + 화면 구성)
+requirements.txt  배포에 필요한 라이브러리 (streamlit, numpy, matplotlib)
+README.md         이 문서
 ```
 
-## Deploy
+## Try it yourself
 
-Streamlit Community Cloud에서 이 저장소의 main 브랜치와 app.py를 선택합니다.
+웹에서 바로 실행: Streamlit Community Cloud에 `main` 브랜치의 `app.py`로 배포
 
-## Source
+내 컴퓨터에서 실행:
 
-Prof. Jahwan Koo, Week 5 - From-Colab-to-the-Web-Guide, pp. 4–5. 수업 예제 코드를 바탕으로 seed 고정 도형, 사인파 기반의 부드러운 윤곽, 파스텔 팔레트, PNG 다운로드 기능을 추가했습니다. 코드 작성과 실행 확인에 Claude(Anthropic)의 지원을 받았습니다.
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Credits
+
+- 수업: Prof. Jahwan Koo, *Arts and Advanced Big Data*, Week 5 – From Colab to the Web Guide (pp. 4–5)
+- 수업의 Streamlit 예제 구조를 참고했고, 도형 생성 방식과 팔레트, 부가 기능은 4주차 작업을 이어 새로 구성했습니다.
+- AI 활용: 프롬프트로 코드를 생성하고 수정하는 과정에서 Claude(Anthropic)를 사용했습니다.
